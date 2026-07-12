@@ -1,228 +1,132 @@
 <div align="center">
 
-# 📦 StockMaster
+# 🌐 AssetFlow
 
-### AI-Powered Inventory Management System
+### Enterprise Asset & Resource Management System (EAM)
 
 [![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Material-UI](https://img.shields.io/badge/Material--UI-0081CB?style=for-the-badge&logo=material-ui&logoColor=white)](https://mui.com/)
+[![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)](https://jwt.io/)
 
+---
+**AssetFlow** is a modern, enterprise-grade asset lifecycle and resource scheduling system designed for corporate environments. It features ERP-style Role-Based Access Control (RBAC), department-bounded resource scoping, active physical audit configurations, ticket-based hardware maintenance tracking, and real-time dashboard analytics.
 </div>
 
 ---
 
-## ✨ Features
+## ✨ System Features
 
-🎯 **Core Inventory Management**
-- Product catalog with SKU tracking
-- Multi-warehouse support
-- Real-time stock updates
-- Low stock alerts
+### 🏢 1. ERP-Grade Role-Based Access Control (RBAC)
+The application enforces complete security boundaries both on the client routes and the Mongoose query level across four distinct enterprise roles:
+*   👑 **System Administrator**: Full directory setup, department management, promotions/demotions, and physical compliance audit configurations.
+*   💼 **Asset Manager**: Oversees organization-wide inventory, registers items, processes check-outs/check-ins, and manages technician service-desk requests.
+*   👥 **Department Head**: Manages department boundary allocations, requests internal asset transfers, books resources, and tracks department-level analytics.
+*   👤 **Employee**: Checks self-allocated hardware profiles, raises repair requests, and reserves shared corporate conference rooms.
 
-📦 **Operations Management**
-- 📥 **Receipts** - Incoming shipments
-- 📤 **Deliveries** - Outgoing orders
-- 🔄 **Internal Transfers** - Stock movement between locations
-- ✏️ **Stock Adjustments** - Inventory corrections
-- 📜 **Move History** - Complete audit trail
+### 🛡️ 2. Dynamic Departmental Security
+*   **Encapsulation**: Department Heads and Employees only query and interact with assets and requests belonging to their respective departments.
+*   **Security Middleware**: Backend queries are run through dynamic ownership validation filters checking JWT identity constraints (`User ID`, `Role`, `Department ID`).
 
-👥 **Role-Based Access Control**
-- 👑 **Admin** - Full system access
-- 🎯 **Manager** - Operations & inventory control
-- 👤 **Staff** - View and basic operations
+### 📦 3. Asset Registry & Lifecycle Management
+*   Complete registry tracking cost, location, serial codes, customized category fields (RAM, Storage, OS, IMEI), and condition logs.
+*   Asset check-out (allocation) and check-in (returns) with active history and checkout notes.
 
-🤖 **AI Voice Assistant**
-- 🎤 Speech-to-Text (STT)
-- 🔊 Text-to-Speech (TTS)
-- 🌐 Multi-language support (11+ Indian languages)
-- 💬 Inventory insights via voice commands
-- 🇮🇳 Understands Hindi, Marathi, Hinglish & more
+### 🔄 4. Internal Transfer Hub
+*   Request-driven transfers between employees and departments.
+*   Dual-level authorization check gates allowing Department Heads to approve in-department changes and Asset Managers to resolve company-wide requests.
 
-🎨 **Modern UI/UX**
-- Clean, professional design inspired by Untitled UI
-- Dark/Light theme toggle
-- Responsive layout
-- Real-time dashboard with KPIs
+### 🛠️ 5. IT Service Desk & Maintenance
+*   Workflow tracking from ticket creation $\rightarrow$ Technician Assignment $\rightarrow$ Resolution.
+*   Separates estimated vs. actual repair budgets to feed cost-accounting graphs.
+
+### 📅 6. Resource & Room Scheduling
+*   Reservation calendar with start/end time slot blockings for bookable assets (meeting rooms, projectors, hardware test-kits).
+*   Automatic double-booking conflicts validator.
 
 ---
 
-## 🛠️ Tech Stack
+## 📊 Matrix of Role Permissions
 
-### Frontend
-```
-⚛️  React.js - UI Library
-🎨  Material-UI (MUI) - Component Library
-🔄  Context API - State Management
-🛣️  React Router - Navigation
-📡  Axios - HTTP Client
-```
-
-### Backend
-```
-🟢  Node.js - Runtime
-⚡  Express.js - Web Framework
-🔐  JWT - Authentication
-✅  Express Validator - Input Validation
-🛡️  Helmet - Security Headers
-📊  Morgan - Logging
-```
-
-### Database
-```
-🍃  MongoDB - NoSQL Database
-📦  Mongoose - ODM (Object Data Modeling)
-🗄️  MongoDB Compass - Database GUI
-```
-
-**Database Name:** `StockmasterDB`  
-**Connection:** `localhost:27017`
-
-### AI Integration
-```
-🤖  Sarvam AI - STT, TTS, Translation
-🧠  OpenRouter (GPT-4o-mini) - AI Assistance
-🌍  Language Detection - Auto-detect user language
-```
+| Action / Capability | 👑 Admin | 💼 Asset Manager | 👥 Dept Head | 👤 Employee |
+| :--- | :---: | :---: | :---: | :---: |
+| **Manage Departments / Directory** | ✅ | ❌ | ❌ | ❌ |
+| **Configure Audit Cycles** | ✅ | ❌ | ❌ | ❌ |
+| **Register / Edit / Retire Assets** | ❌ | ✅ | ❌ | ❌ |
+| **Allocate / Check-in Assets** | ❌ | ✅ | ❌ | ❌ |
+| **Approve Transfers (Scope)** | ❌ | ✅ (All) | ✅ (Dept Only) | ❌ |
+| **Manage Maintenance Tickets** | ❌ | ✅ | ❌ | ❌ |
+| **View Analytics & Reports** | ✅ (All) | ✅ (All) | ✅ (Dept Only) | ❌ |
+| **Raise Maintenance Tickets** | ❌ | ❌ | ✅ | ✅ |
+| **Create Resource Bookings** | ❌ | ❌ | ✅ | ✅ |
 
 ---
 
-## 🚀 Quick Start
+## 🛠️ Technology Stack
 
-### Prerequisites
-- **Node.js** (v14 or higher)
-- **MongoDB** (v4.4 or higher)
-- **MongoDB Compass** (optional, for GUI)
+*   **Frontend**: React.js, Material-UI (MUI v5), Recharts (visualization), Framer Motion (micro-animations), React Icons, Axios.
+*   **Backend**: Node.js, Express.js, JSON Web Tokens (JWT), Mongoose ODM, Winston & Morgan.
+*   **Database**: MongoDB (Local Instance / Atlas Cluster).
 
-### 1️⃣ Clone Repository
+---
+
+## 🚀 Quick Start Guide
+
+### 📋 Prerequisites
+*   **Node.js** (v16.x or higher)
+*   **MongoDB** (running locally on standard port `27017` or configured Atlas URI)
+
+### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/ChaitanyDalvi06/StockMaster.git
-cd StockMaster
+git clone https://github.com/ChaitanyDalvi06/AssetFlow-Enterprise-Asset-Resource-Management-System.git
+cd AssetFlow-Enterprise-Asset-Resource-Management-System
 ```
 
-### 2️⃣ Backend Setup
+### 2️⃣ Configure Environment variables
+Create a `.env` file inside the `backend` folder:
+```env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/AssetFlowDB
+JWT_SECRET=supersecretjwtkeyforassetflowenterprise123
+NODE_ENV=development
+```
+
+### 3️⃣ Install Dependencies & Seed Database
+Install npm dependencies for both backend and frontend, then seed standard corporate directory datasets:
 ```bash
+# Install backend packages
 cd backend
 npm install
-```
 
-Create `.env` file in `backend/` directory:
-```env
-PORT=5001
-MONGODB_URI=mongodb://localhost:27017/StockmasterDB
-JWT_SECRET=your_super_secret_jwt_key_here
-FRONTEND_URL=http://localhost:3001
+# Run database seeder
+node runSeeder.js
 
-# AI Configuration
-OPENAI_API_KEY=your_openrouter_api_key
-OPENAI_BASE_URL=https://openrouter.ai/api/v1
-OPENAI_MODEL=openai/gpt-4o-mini
-
-# Sarvam AI (Voice Assistant)
-SARVAM_API_KEY=your_sarvam_api_key
-```
-
-Start backend server:
-```bash
-npm run dev
-```
-✅ Backend running on `http://localhost:5001`
-
-### 3️⃣ Frontend Setup
-```bash
-cd frontend
+# Return to root and install frontend packages
+cd ../frontend
 npm install
+```
+
+### 4️⃣ Launch the Application
+Run both servers locally:
+```bash
+# Start backend API server (runs on http://localhost:5000)
+cd backend
+npm run dev
+
+# Start frontend application (runs on http://localhost:3000)
+cd ../frontend
 npm start
 ```
-✅ Frontend running on `http://localhost:3001`
-
-### 4️⃣ Database Setup
-1. Start MongoDB service
-2. Open MongoDB Compass (optional)
-3. Connect to: `mongodb://localhost:27017`
-4. Database `StockmasterDB` will be created automatically on first run
 
 ---
 
-## 📚 Usage Guide
+## 🧪 Quick Switch Test Credentials
 
-### First Time Setup
-1. Navigate to `http://localhost:3001`
-2. Click **"Create Account"**
-3. Register with your details
-4. **First user becomes Admin automatically** 🔑
-5. Start managing your inventory!
+For rapid verification of system capabilities, use the **Quick Switch** panel at the bottom of the sidebar navigation to toggle profiles instantly:
 
-### Dashboard Features
-- 📊 Total Products Count
-- ⚠️ Low Stock Alerts
-- 📦 Pending Receipts & Deliveries
-- 💰 Total Inventory Value (₹)
-- 📈 Stock Level Indicators
-- 🥧 Category Distribution Chart
-
-### AI Voice Assistant
-1. Click the **chatbot icon** (bottom-right corner)
-2. Click **microphone** to speak
-3. Ask questions like:
-   - *"Kitne products hai?"* (Hindi)
-   - *"Total Kiti Products Aahet?"* (Marathi)
-   - *"How many products do I have?"* (English)
-4. Get instant voice responses! 🎤
-
----
-
-## 🎯 Key Highlights
-
-✅ **MERN Stack** - Modern full-stack architecture  
-✅ **Real-time Updates** - Live inventory tracking  
-✅ **Secure Authentication** - JWT-based auth system  
-✅ **Role-Based Permissions** - 3-tier access control  
-✅ **AI-Powered** - Voice assistant with STT/TTS  
-✅ **Multi-language** - Supports 11+ Indian languages  
-✅ **Professional UI** - Inspired by Untitled UI  
-✅ **Mobile Responsive** - Works on all devices  
-✅ **Complete Audit Trail** - Track all stock movements  
-
----
-
-## 📦 Database Collections
-
-- `users` - User accounts & roles
-- `products` - Product catalog
-- `receipts` - Incoming shipments
-- `deliveries` - Outgoing orders
-- `transfers` - Internal stock movements
-- `adjustments` - Inventory corrections
-- `stockmoves` - Complete movement history
-- `categories` - Product categories
-- `warehouses` - Warehouse locations
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- 🐛 Report bugs
-- 💡 Suggest features
-- 🔧 Submit pull requests
-
----
-
-## 📄 License
-
-MIT License - feel free to use this project for learning and development!
-
----
-
-<div align="center">
-
-### Built with ❤️ 
-
-**Made by:** [Chaitanya Dalvi](https://github.com/ChaitanyDalvi06)
-
-⭐ Star this repo if you found it helpful!
-
-</div>
+*   🔑 **System Administrator**: `admin@assetflow.com` / `password123`
+*   🔑 **Asset Manager**: `manager@assetflow.com` / `password123`
+*   🔑 **Department Head**: `head@assetflow.com` / `password123`
+*   🔑 **Employee**: `employee@assetflow.com` / `password123`
