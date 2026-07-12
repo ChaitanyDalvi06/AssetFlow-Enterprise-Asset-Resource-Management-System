@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetFlow - Executive Overview Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#264191",
+                        "on-tertiary-fixed-variant": "#773205",
+                        "inverse-on-surface": "#f1f0f7",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1e3a8a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e3e1e9",
+                        "outline": "#757682",
+                        "on-primary-fixed": "#00164e",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#f39461",
+                        "surface-container-highest": "#e3e1e9",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#4b1c00",
+                        "primary": "#00236f",
+                        "secondary": "#0058be",
+                        "background": "#faf8ff",
+                        "on-surface": "#1a1b21",
+                        "inverse-surface": "#2f3036",
+                        "surface-container": "#eeedf4",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-container": "#2170e4",
+                        "tertiary-fixed": "#ffdbcb",
+                        "tertiary-container": "#6e2c00",
+                        "surface-dim": "#dad9e1",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#341100",
+                        "surface": "#faf8ff",
+                        "on-surface-variant": "#444651",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary-container": "#90a8ff",
+                        "surface-container-high": "#e9e7ef",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-low": "#f4f3fa",
+                        "surface-tint": "#4059aa",
+                        "on-background": "#1a1b21",
+                        "on-secondary-container": "#fefcff",
+                        "inverse-primary": "#b6c4ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b6c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "sidebar_width": "260px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "title-sm": [
+                            "Inter"
+                        ],
+                        "data-mono": [
+                            "JetBrains Mono"
+                        ],
+                        "label-caps": [
+                            "Inter"
+                        ],
+                        "display-lg": [
+                            "Inter"
+                        ],
+                        "headline-md": [
+                            "Inter"
+                        ],
+                        "body-sm": [
+                            "Inter"
+                        ],
+                        "body-md": [
+                            "Inter"
+                        ]
+                    },
+                    "fontSize": {
+                        "title-sm": [
+                            "16px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "data-mono": [
+                            "13px",
+                            {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-caps": [
+                            "11px",
+                            {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "display-lg": [
+                            "30px",
+                            {
+                                "lineHeight": "38px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "headline-md": [
+                            "20px",
+                            {
+                                "lineHeight": "28px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-sm": [
+                            "13px",
+                            {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "body-md": [
+                            "14px",
+                            {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<!-- Chart.js for visualizations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-primary dark:bg-on-primary-fixed fixed left-0 top-0 h-full w-sidebar_width shadow-md flex-col border-r border-outline-variant/20 z-40">
+<!-- Header -->
+<div class="px-lg py-xl border-b border-outline-variant/10">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="A clean, minimalist 3D rendering of an abstract geometric logo. The logo consists of intersecting cubes in a bright, modern corporate style. The scene is brightly lit with soft shadows, creating a highly professional and trustworthy atmosphere. The overall palette is white with subtle blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6v3RINS8HJUc-lwzS_abHxTsG8aAYAvPe4Iwp053H6HzosVb8QuORK969nSiML1qw6wTBZoV3DlaWopEnaA6MwRycyF0YhGIkngnH8bLg1mtWLt5zfo1qLNsJwd5NS3EQ01-oPIL5qCUHgtT0NZcDqVfKDJus5-nGTt060GEF0I5FJxb84ZzRAPCY5j1ZHPfrI6rmhd1gZHB0aNiRdy88eIiqmwhdiJqutpiqZDVU8yNr54nxD4Fbsg"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-on-primary">AssetFlow EAM</h1>
+<p class="font-label-caps text-label-caps text-on-primary/70">Enterprise Edition</p>
+</div>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 overflow-y-auto py-md">
+<ul class="space-y-xs">
+<!-- Dashboard (Active) -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-primary bg-primary-container border-l-4 border-secondary-fixed hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<!-- Asset Registry -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                        Asset Registry
+                    </a>
+</li>
+<!-- Transfer Hub -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="move_up">move_up</span>
+                        Transfer Hub
+                    </a>
+</li>
+<!-- Service Desk -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                        Service Desk
+                    </a>
+</li>
+<!-- Audit & Compliance -->
+<li>
+<a class="flex items-center gap-md px-lg py-md text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                        Audit &amp; Compliance
+                    </a>
+</li>
+</ul>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto border-t border-outline-variant/10 py-md">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+                        Admin Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-primary-container/50 transition-all active:scale-95 duration-150 font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="published_with_changes">published_with_changes</span>
+                        Switch Role
+                    </a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-sidebar_width flex flex-col h-full overflow-hidden bg-surface">
+<!-- TopNavBar (Mobile Only / Responsive Header) -->
+<header class="md:hidden bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">AssetFlow</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors rounded-full p-1" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors rounded-full p-1" data-icon="settings">settings</span>
+<img class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" data-alt="A small, professional headshot of an executive in a modern office environment. Soft natural lighting, crisp focus. The image conveys authority and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNQC_bCc9l4lU08ADYu36D3JC3X-xcaPEPGEVWJOtOfFMJKBLQzii8vRV_abIDL9XFdw1ZNiLQ7tT6urZpI0Wf2FjmOR-n8XnLrlS_rXjggp-04w8yZHhC8-tKGrlpI4JVmendRS9dOp3nnBTNA2TTAarg3PIFpq5xjNvyrMHqUWryzumu_m91OYP2Br4kH0C2-TVVuQdUNazsfsArbMTJODDd0jcdE1j8XLeKvSiLGXFZUSxEGSMkJA"/>
+</div>
+</header>
+<!-- Top Header (Desktop) -->
+<div class="hidden md:flex justify-between items-center px-lg py-md border-b border-outline-variant/30 bg-surface z-30">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Executive Overview</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm font-body-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary w-64" placeholder="Search assets, locations..." type="text"/>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors rounded-full p-2" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low transition-colors rounded-full p-2" data-icon="help">help</span>
+<div class="w-px h-6 bg-outline-variant mx-sm"></div>
+<img class="w-9 h-9 rounded-full border border-outline-variant cursor-pointer object-cover" data-alt="A professional headshot avatar of a user in a clean, modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5rsK3PW-cfH5PVokXFgUBvRs_tmBYetpqsuJSLrsA960FNJMeDFFaiQQjISS-nnYjya5OCM8Q9Zm9VyGqVCI7DscmV4ycmJjnly3lLbF0Slbtl44-c28yRc0ToYQv-SFyRp5t_cvHV4LNHX2IiWyWHY5zPCsEoNq5EwGlSq1MupYwDONVdfBYug0YiPcCF-N3QuHGSaYTkXDsExqVuHLDJGzZf1Im1sCygHbj0wyG3EaoqhUmIyWI6Q"/>
+</div>
+</div>
+</div>
+<!-- Dashboard Canvas -->
+<div class="flex-1 overflow-y-auto p-lg mt-16 md:mt-0">
+<div class="max-w-[1400px] mx-auto space-y-lg">
+<!-- KPI Widgets (Bento Grid Style Top Row) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Total Asset Value -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between hover:shadow-md transition-shadow cursor-default">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total Asset Value</span>
+<div class="bg-surface-container p-sm rounded-lg text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface">$245.8M</div>
+<div class="flex items-center gap-xs mt-sm text-title-sm font-title-sm text-secondary-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>+4.2%</span>
+<span class="text-on-surface-variant text-body-sm font-body-sm ml-1 font-normal">vs last quarter</span>
+</div>
+</div>
+</div>
+<!-- Active Allocations -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between hover:shadow-md transition-shadow cursor-default">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Allocations</span>
+<div class="bg-surface-container p-sm rounded-lg text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="devices">devices</span>
+</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface">86%</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mt-md mb-1">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 86%"></div>
+</div>
+<div class="text-on-surface-variant text-body-sm font-body-sm mt-xs">Optimal range (80-90%)</div>
+</div>
+</div>
+<!-- Pending Maintenance -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between hover:shadow-md transition-shadow cursor-default">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Pending Maintenance</span>
+<div class="bg-error-container p-sm rounded-lg text-on-error-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="build_circle">build_circle</span>
+</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface">142</div>
+<div class="flex items-center gap-xs mt-sm text-title-sm font-title-sm text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+<span>12 Critical</span>
+<span class="text-on-surface-variant text-body-sm font-body-sm ml-1 font-normal">SLA breached</span>
+</div>
+</div>
+</div>
+<!-- Scheduled Audits -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col justify-between hover:shadow-md transition-shadow cursor-default">
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Scheduled Audits</span>
+<div class="bg-surface-container p-sm rounded-lg text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_note">event_note</span>
+</div>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface">8</div>
+<div class="flex items-center gap-xs mt-sm text-title-sm font-title-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>Next: Oct 24</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts Area (Asymmetric Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Maintenance Trends (Line Chart) - Spans 2 columns -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Maintenance Trends</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs font-label-caps text-label-caps border border-outline-variant rounded px-2 py-1">
+                                YTD <span class="material-symbols-outlined text-[16px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+</div>
+<div class="flex-1 relative min-h-[250px]">
+<canvas id="maintenanceChart"></canvas>
+</div>
+</div>
+<!-- Asset Category Distribution (Donut) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+<h3 class="font-title-sm text-title-sm text-on-surface mb-md">Asset Distribution</h3>
+<div class="flex-1 relative min-h-[250px] flex items-center justify-center">
+<canvas id="categoryChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Dept Utilization & Activity Feed -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Departmental Resource Utilization (Bar Chart) - Spans 2 cols -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Departmental Resource Utilization</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="flex-1 relative min-h-[250px]">
+<canvas id="utilizationChart"></canvas>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-sm text-title-sm text-on-surface">Recent Activity</h3>
+<a class="font-label-caps text-label-caps text-secondary hover:underline" href="#">View All</a>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-md">
+<!-- Activity Item 1 -->
+<div class="flex gap-sm">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]" data-icon="move_up">move_up</span>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold">MacBook Pro M2</span> transferred to <span class="font-semibold">Sarah Jenkins</span>
+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">IT Dept • 10 mins ago</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex gap-sm">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                                        Status changed to <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[10px]">Critical</span> for <span class="font-semibold">Server Rack A4</span>
+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Data Center • 45 mins ago</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex gap-sm">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[16px]" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                                        New asset batch <span class="font-semibold">#BATCH-092</span> registered.
+                                    </p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Procurement • 2 hours ago</p>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex gap-sm">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="build">build</span>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                                        Maintenance completed for <span class="font-semibold">HVAC Unit 3</span>
+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Facilities • 4 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Chart Initializations -->
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart Defaults for consistent styling
+            Chart.defaults.font.family = 'Inter, sans-serif';
+            Chart.defaults.color = '#757682'; // outline color
+
+            // 1. Maintenance Trends (Line Chart)
+            const ctxMaintenance = document.getElementById('maintenanceChart').getContext('2d');
+            new Chart(ctxMaintenance, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+                    datasets: [
+                        {
+                            label: 'Scheduled',
+                            data: [65, 59, 80, 81, 56, 55, 40, 60, 75],
+                            borderColor: '#00236f', // primary
+                            backgroundColor: 'rgba(0, 35, 111, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Unplanned',
+                            data: [28, 48, 40, 19, 86, 27, 90, 45, 30],
+                            borderColor: '#ba1a1a', // error
+                            borderWidth: 2,
+                            tension: 0.4,
+                            borderDash: [5, 5],
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6 } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#e3e1e9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Asset Category Distribution (Donut)
+            const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+            new Chart(ctxCategory, {
+                type: 'doughnut',
+                data: {
+                    labels: ['IT Equipment', 'Vehicles', 'Machinery', 'Furniture'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: [
+                            '#00236f', // primary
+                            '#0058be', // secondary
+                            '#90a8ff', // on-primary-container
+                            '#e3e1e9'  // surface-variant
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6 } }
+                    }
+                }
+            });
+
+            // 3. Departmental Resource Utilization (Bar Chart)
+            const ctxUtilization = document.getElementById('utilizationChart').getContext('2d');
+            new Chart(ctxUtilization, {
+                type: 'bar',
+                data: {
+                    labels: ['Engineering', 'Sales', 'Marketing', 'Operations', 'HR', 'Finance'],
+                    datasets: [
+                        {
+                            label: 'Allocated',
+                            data: [95, 80, 75, 90, 60, 70],
+                            backgroundColor: '#0058be', // secondary
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Available',
+                            data: [5, 20, 25, 10, 40, 30],
+                            backgroundColor: '#d8e2ff', // secondary-fixed
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, beginAtZero: true, max: 100, grid: { color: '#e3e1e9' }, ticks: { callback: function(value) { return value + '%' } } }
+                    },
+                    plugins: {
+                        legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 6 } }
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

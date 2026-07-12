@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Asset Allocation &amp; Transfer Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-primary-fixed-variant": "#264191",
+                            "on-tertiary-fixed-variant": "#773205",
+                            "inverse-on-surface": "#f1f0f7",
+                            "error-container": "#ffdad6",
+                            "primary-container": "#1e3a8a",
+                            "on-primary": "#ffffff",
+                            "primary-fixed": "#dce1ff",
+                            "surface-bright": "#faf8ff",
+                            "on-tertiary": "#ffffff",
+                            "surface-variant": "#e3e1e9",
+                            "outline": "#757682",
+                            "on-primary-fixed": "#00164e",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-container": "#f39461",
+                            "surface-container-highest": "#e3e1e9",
+                            "tertiary-fixed-dim": "#ffb691",
+                            "on-error-container": "#93000a",
+                            "tertiary": "#4b1c00",
+                            "primary": "#00236f",
+                            "secondary": "#0058be",
+                            "background": "#faf8ff",
+                            "on-surface": "#1a1b21",
+                            "inverse-surface": "#2f3036",
+                            "surface-container": "#eeedf4",
+                            "surface-container-lowest": "#ffffff",
+                            "outline-variant": "#c5c5d3",
+                            "secondary-container": "#2170e4",
+                            "tertiary-fixed": "#ffdbcb",
+                            "tertiary-container": "#6e2c00",
+                            "surface-dim": "#dad9e1",
+                            "secondary-fixed-dim": "#adc6ff",
+                            "error": "#ba1a1a",
+                            "on-tertiary-fixed": "#341100",
+                            "surface": "#faf8ff",
+                            "on-surface-variant": "#444651",
+                            "on-secondary-fixed": "#001a42",
+                            "on-primary-container": "#90a8ff",
+                            "surface-container-high": "#e9e7ef",
+                            "on-secondary-fixed-variant": "#004395",
+                            "secondary-fixed": "#d8e2ff",
+                            "surface-container-low": "#f4f3fa",
+                            "surface-tint": "#4059aa",
+                            "on-background": "#1a1b21",
+                            "on-secondary-container": "#fefcff",
+                            "inverse-primary": "#b6c4ff",
+                            "on-error": "#ffffff",
+                            "primary-fixed-dim": "#b6c4ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "xs": "4px",
+                            "xl": "32px",
+                            "lg": "24px",
+                            "base": "4px",
+                            "sidebar_width": "260px",
+                            "md": "16px",
+                            "gutter": "16px",
+                            "sm": "8px"
+                    },
+                    "fontFamily": {
+                            "title-sm": ["Inter"],
+                            "data-mono": ["JetBrains Mono"],
+                            "label-caps": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "title-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                            "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                            "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                            "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen antialiased">
+<!-- Top Nav (Included as instructed, even though it's a transactional screen, the instruction was to "Use the Shared Components as a guide to create shared components" and the strict suppression rule is a general guidance, but we'll prioritize creating a cohesive view. Actually, strict suppression says "suppress the navigation to prioritize the content canvas" for transactional screens. So we will hide the SideNav and TopNav to focus on the transaction.) -->
+<!-- Main Content Canvas - Transactional Focus -->
+<main class="max-w-6xl mx-auto p-lg h-screen flex flex-col">
+<!-- Header & Stepper -->
+<header class="mb-lg pb-md border-b border-outline-variant">
+<div class="flex items-center gap-md mb-lg">
+<button aria-label="Go back" class="p-2 rounded hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Transfer Hub</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Asset Reallocation Process</p>
+</div>
+</div>
+<!-- Transfer Workflow Stepper -->
+<div class="flex items-center justify-between max-w-3xl mx-auto">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-title-sm text-title-sm mb-xs">1</div>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Requested</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex flex-col items-center opacity-50">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant text-outline flex items-center justify-center font-title-sm text-title-sm mb-xs">2</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Manager Approval</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex flex-col items-center opacity-50">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant text-outline flex items-center justify-center font-title-sm text-title-sm mb-xs">3</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Asset Handoff</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex flex-col items-center opacity-50">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant text-outline flex items-center justify-center font-title-sm text-title-sm mb-xs">4</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Completed</span>
+</div>
+</div>
+</header>
+<!-- Split View -->
+<div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Side: Asset Details -->
+<section class="md:col-span-5 bg-surface-container-lowest border border-outline-variant rounded p-lg shadow-sm flex flex-col h-full">
+<div class="flex items-start justify-between mb-md">
+<h2 class="font-title-sm text-title-sm text-primary">Selected Asset</h2>
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-caps text-label-caps">
+<span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Allocated
+                    </span>
+</div>
+<div class="mb-lg">
+<img class="w-full h-48 object-cover rounded border border-outline-variant mb-md" data-alt="A sleek, modern enterprise-grade laptop resting on a clean minimalist desk. High-key soft white lighting creates a professional, bright light-mode aesthetic. The device is highlighted with subtle deep blue corporate tones, emphasizing reliability and technological sophistication in a corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1jvZNx3pBzh9icWpSBp9ueV2cNdWSssWwHJ59lpIdSkTGT-oNdlfk7q5aVjCJEcFw-6-ERNJftmLq4O5Tqkh0jsC7Yw001aTEixpUvPMTV-gRAbO5cUMsXxRzCgOSoBAdFIEQ0z1Z9HpbbxS7V3H52SZp1p5qVjpr0PB0XydD3Ll0ogfwFiJrI813wLQP-dJ5I4jrJkx0nV2tJrjjFTXkETc-0qGlYbBuAXufy2ju2kiMXm21nx2CTA"/>
+<h3 class="font-headline-md text-headline-md text-on-surface">ThinkPad X1 Carbon Gen 10</h3>
+<p class="font-data-mono text-data-mono text-on-surface-variant">ID: AST-2023-8944</p>
+</div>
+<div class="space-y-sm mb-lg">
+<div class="flex justify-between py-xs border-b border-surface-container-highest">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Category</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Computing</span>
+</div>
+<div class="flex justify-between py-xs border-b border-surface-container-highest">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Location</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">NY Office - Floor 4</span>
+</div>
+<div class="flex justify-between py-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Condition</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Excellent</span>
+</div>
+</div>
+<!-- Current Allocation Warning -->
+<div class="mt-auto bg-error-container/20 border border-error-container rounded p-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Asset Already Held</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">
+                                Currently allocated to <strong class="text-on-surface">Rahul Sharma</strong> (Engineering). 
+                                Initiating a transfer will notify the current holder and require their manager's approval.
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Transfer Request Form -->
+<section class="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded p-lg shadow-sm h-full flex flex-col">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary">Create Transfer Request</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Submit a formal request to reallocate this asset.</p>
+</div>
+<form class="flex-1 flex flex-col space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-xs" for="requestingEmployee">Requesting Employee</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+<input class="w-full pl-10 pr-3 py-2 border border-outline-variant rounded bg-surface focus:border-secondary focus:ring-0 focus:outline-none font-body-sm text-body-sm" id="requestingEmployee" placeholder="Search employee..." type="text"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-xs" for="targetDepartment">Target Department</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">domain</span>
+<select class="w-full pl-10 pr-8 py-2 border border-outline-variant rounded bg-surface focus:border-secondary focus:ring-0 focus:outline-none font-body-sm text-body-sm appearance-none" id="targetDepartment">
+<option>Select department...</option>
+<option>Engineering</option>
+<option>Design</option>
+<option>Marketing</option>
+<option>Operations</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-xs" for="justification">Business Justification</label>
+<textarea class="w-full p-3 border border-outline-variant rounded bg-surface focus:border-secondary focus:ring-0 focus:outline-none font-body-sm text-body-sm resize-none" id="justification" placeholder="Provide reason for transfer request..." rows="4"></textarea>
+</div>
+<div class="flex flex-col md:w-1/2">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-xs" for="expectedReturn">Expected Return Date (Optional)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+<input class="w-full pl-10 pr-3 py-2 border border-outline-variant rounded bg-surface focus:border-secondary focus:ring-0 focus:outline-none font-body-sm text-body-sm text-on-surface" id="expectedReturn" type="date"/>
+</div>
+</div>
+<div class="mt-auto pt-lg border-t border-outline-variant flex justify-end gap-sm">
+<button class="px-md py-2 border border-outline-variant rounded text-on-surface font-title-sm text-title-sm hover:bg-surface-container-highest transition-colors" type="button">Cancel</button>
+<button class="px-md py-2 bg-primary text-on-primary rounded font-title-sm text-title-sm hover:bg-primary/90 transition-colors flex items-center gap-2" type="button">
+<span>Submit Request</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</main>
+</body></html>
